@@ -1,0 +1,1655 @@
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Poppins:wght@400;600;700;800&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-1:rgb(203, 223, 243);
+    --bg-2:rgb(206, 222, 239);
+    --bg-3: #e2e8f0;
+    --accent-1: #0ea5e9;
+    --accent-2: #3b82f6;
+    --accent-3: #6366f1;
+    --muted: rgba(51,65,85,0.75);
+    --muted-2: rgba(51,65,85,0.5);
+    --card-bg: rgba(255,255,255,0.8);
+    --glass-border: rgba(148,163,184,0.2);
+    --glass-bg: rgba(192, 175, 175, 0.6);
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    --max-w: 1280px;
+    --focus: 3px solid rgba(0,224,255,0.3);
+    --elev: 0 24px 80px rgba(2,12,36,0.8);
+    --elev-lg: 0 32px 120px rgba(0,224,255,0.15);
+    --gold: #ffc857;
+    
+    --header-font: 'Cabin', sans-serif;
+    --marketing-font: 'Poppins', sans-serif;
+    --body-font: 'Source Sans Pro', sans-serif;
+    --header-color: #002f5c;
+    --body-color: #0057a6;
+    --text-white: #1e293b;
+    --text-light: #475569;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  html, body { 
+    height: 100%; 
+    font-family: var(--body-font); 
+    color: var(--body-color); 
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased; 
+    -moz-osx-font-smoothing: grayscale; 
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; height: auto; }
+  button { font: inherit; cursor: pointer; border: none; }
+  
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+  .reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .pulse {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(28, 208, 232, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(0,224,255,0.6), 0 0 60px rgba(91,143,242,0.4); }
+  }
+  
+  @keyframes floatUp {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  
+  .float-up {
+    animation: floatUp 1s ease-out forwards;
+  }
+  
+  .wrap { 
+    max-width: var(--max-w); 
+    margin: 0 auto; 
+    padding: 24px; 
+    position: relative;
+  }
+  
+  header.top { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    gap: 24px; 
+    position: sticky; 
+    top: 16px; 
+    z-index: 100; 
+    padding: 16px 24px; 
+    backdrop-filter: blur(20px); 
+    border-radius: var(--radius-lg); 
+    background: rgba(255,255,255,0.95);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  }
+  
+  .brand { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+  }
+  
+  .brand h1 { 
+    font-family: var(--header-font); 
+    font-weight: 700;
+    font-size: 24px; 
+    color: var(--header-color);
+    letter-spacing: 0.02em; 
+  }
+  
+  .brand p { 
+    font-size: 13px; 
+    color: var(--body-color);
+    font-weight: 400;
+  }
+  
+  nav.primary { 
+    display: flex; 
+    gap: 8px; 
+    align-items: center; 
+  }
+  
+  nav.primary a { 
+    padding: 12px 20px; 
+    border-radius: var(--radius-md); 
+    font-family: var(--marketing-font); 
+    font-weight: 600; 
+    font-size: 15px; 
+    color: var(--text-light); 
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+    position: relative;
+  }
+  
+  nav.primary a:hover, 
+  nav.primary a.active { 
+    background: linear-gradient(135deg, rgba(14,165,233,0.1), rgba(59,130,246,0.1)); 
+    color: var(--text-white); 
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(14,165,233,0.2);
+  }
+  
+  nav.primary a.cta { 
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); 
+    color: white; 
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(59,130,246,0.3); 
+  }
+  
+  nav.primary a.cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(14,165,233,0.4);
+  }
+  
+  .hero { 
+    display: grid; 
+    grid-template-columns: 1fr 540px; 
+    gap: 60px; 
+    align-items: center; 
+    margin-top: 80px; 
+    position: relative;
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .kicker { 
+    font-family: var(--marketing-font); 
+    font-weight: 700; 
+    font-size: 13px; 
+    padding: 10px 20px; 
+    border-radius: 999px; 
+    color: white; 
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); 
+    display: inline-block; 
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(14,165,233,0.3);
+  }
+  
+  .headline { 
+    font-family: var(--marketing-font);
+    font-size: 64px; 
+    line-height: 1.1; 
+    font-weight: 700;
+    color: var(--header-color);
+    margin-bottom: 24px;
+  }
+  
+  .lead { 
+    font-family: var(--body-font);
+    font-size: 20px; 
+    line-height: 1.6; 
+    color: var(--body-color);
+    max-width: 580px; 
+    margin-bottom: 32px; 
+    font-weight: 400;
+  }
+  
+  .actions { 
+    display: flex; 
+    gap: 20px; 
+    flex-wrap: wrap; 
+    margin-bottom: 32px;
+  }
+  
+  .btn { 
+    font-family: var(--marketing-font); 
+    font-weight: 700; 
+    border-radius: var(--radius-md); 
+    padding: 16px 32px; 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 12px; 
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  .btn-primary { 
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); 
+    color: white; 
+    box-shadow: 0 4px 12px rgba(59,130,246,0.3); 
+  }
+  
+  .btn-primary:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 8px 20px rgba(14,165,233,0.4); 
+  }
+  
+  .btn-ghost { 
+    background: var(--glass-bg); 
+    border: 2px solid var(--glass-border); 
+    color: var(--text-light); 
+    backdrop-filter: blur(10px);
+  }
+  
+  .btn-ghost:hover {
+    background: rgba(14,165,233,0.1);
+    border-color: var(--accent-1);
+    color: var(--text-white);
+    transform: translateY(-2px);
+  }
+  
+  .meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  
+  .meta span {
+    color: var(--muted-2);
+    font-size: 14px;
+    font-weight: 400;
+  }
+  
+  .card { 
+    background: var(--card-bg); 
+    border-radius: var(--radius-lg); 
+    padding: 40px; 
+    border: 1px solid var(--glass-border); 
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08); 
+    backdrop-filter: blur(20px); 
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-1), transparent);
+    opacity: 0.5;
+  }
+  
+  .card:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 16px 40px rgba(14,165,233,0.15); 
+    border-color: rgba(14,165,233,0.3);
+  }
+  
+  .visual { 
+    position: relative; 
+    min-height: 600px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    overflow: visible; 
+  }
+  
+  .orb { 
+    position: absolute; 
+    border-radius: 50%; 
+    filter: blur(60px); 
+    opacity: 0.7; 
+    pointer-events: none; 
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  
+  @keyframes orbFloat {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    33% { transform: scale(1.1) rotate(120deg); }
+    66% { transform: scale(0.9) rotate(240deg); }
+  }
+  
+  .orb.o1 { 
+    width: 500px; 
+    height: 500px; 
+    right: -100px; 
+    top: -80px; 
+    background: radial-gradient(circle at 20% 30%, rgba(14,165,233,0.15), transparent 25%); 
+    animation-delay: 0s;
+  }
+  
+  .orb.o2 { 
+    width: 350px; 
+    height: 350px; 
+    left: -100px; 
+    bottom: -60px; 
+    background: radial-gradient(circle at 70% 30%, rgba(59,130,246,0.12), transparent 30%); 
+    animation-delay: -2s;
+  }
+  
+  .orb.o3 { 
+    width: 250px; 
+    height: 250px; 
+    right: -50px; 
+    bottom: -30px; 
+    background: radial-gradient(circle at 50% 50%, rgba(99,102,241,0.1), transparent 40%); 
+    animation-delay: -4s;
+  }
+  
+  .floating { 
+    width: 480px; 
+    height: 420px; 
+    border-radius: 28px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6)); 
+    border: 2px solid var(--glass-border); 
+    box-shadow: 0 16px 40px rgba(0,0,0,0.1); 
+    backdrop-filter: blur(20px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .floating::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(14,165,233,0.1), transparent);
+    transition: left 1s ease-in-out;
+  }
+  
+  .floating:hover::before {
+    left: 100%;
+  }
+  
+  .floating.floaty { 
+    animation: floaty 6s ease-in-out infinite; 
+  }
+  
+  @keyframes floaty { 
+    0% { transform: translateY(0) rotate(-1deg) scale(1); } 
+    50% { transform: translateY(-25px) rotate(1.5deg) scale(1.02); } 
+    100% { transform: translateY(0) rotate(-1deg) scale(1); } 
+  }
+  
+  .bottle {
+    text-align: center;
+    color: var(--text-white);
+    font-family: var(--marketing-font);
+  }
+  
+  .bottle .cap {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+  
+  .bottle .label {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  
+  .timeline { 
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; 
+    margin-top: 40px; 
+  }
+  
+  .step { 
+    background: var(--card-bg); 
+    padding: 32px; 
+    border-radius: var(--radius-lg); 
+    border: 1px solid var(--glass-border); 
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  
+  .step:hover::before {
+    transform: scaleX(1);
+  }
+  
+  .step:hover { 
+    transform: translateY(-6px); 
+    box-shadow: 0 20px 60px rgba(0,224,255,0.2); 
+    border-color: rgba(0,224,255,0.3);
+  }
+  
+  .step h4 { 
+    font-family: var(--marketing-font); 
+    font-weight: 700; 
+    font-size: 20px; 
+    margin-bottom: 12px; 
+    color: var(--text-white); 
+  }
+  
+  .step p { 
+    font-family: var(--body-font); 
+    font-size: 16px; 
+    line-height: 1.6; 
+    color: var(--text-light); 
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  
+  .section-title {
+    font-family: var(--marketing-font);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--header-color);
+    margin-bottom: 16px;
+  }
+  
+  .section-subtitle {
+    font-family: var(--body-font);
+    font-size: 18px;
+    color: var(--body-color);
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 400;
+  }
+  
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  
+  .feature-card {
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(0,224,255,0.1), transparent 70%);
+    transition: all 0.6s ease;
+    transform: translate(-50%, -50%);
+  }
+  
+  .feature-card:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .feature-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0,224,255,0.4);
+    box-shadow: 0 24px 80px rgba(0,224,255,0.2);
+  }
+  
+  .feature-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 24px;
+    color: var(--bg-1);
+    font-weight: bold;
+  }
+  
+  .feature-card h3 {
+    font-family: var(--marketing-font);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 12px;
+  }
+  
+  .feature-card p {
+    font-family: var(--body-font);
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  
+  .compare { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 24px; 
+    margin-top: 40px; 
+  }
+  
+  .comp { 
+    padding: 32px; 
+    border-radius: var(--radius-lg); 
+    background: var(--card-bg); 
+    border: 1px solid var(--glass-border); 
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+    position: relative;
+  }
+  
+  .comp.featured {
+    border-color: var(--accent-1);
+    background: linear-gradient(135deg, var(--card-bg), rgba(0,224,255,0.05));
+  }
+  
+  .comp.featured::before {
+    content: 'RECOMMENDED';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    color: var(--bg-1);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+  
+  .comp:hover { 
+    transform: translateY(-6px); 
+    box-shadow: 0 20px 60px rgba(0,224,255,0.15); 
+  }
+  
+  .comp h4 { 
+    font-family: var(--marketing-font); 
+    font-weight: 700; 
+    font-size: 24px; 
+    margin-bottom: 16px; 
+    color: var(--text-white); 
+  }
+  
+  .comp ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .comp li {
+    font-family: var(--body-font);
+    color: var(--text-light);
+    margin-bottom: 12px;
+    padding-left: 24px;
+    position: relative;
+  }
+  
+  .comp li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent-1);
+    font-weight: bold;
+  }
+  
+  .badge { 
+    display: inline-block; 
+    padding: 8px 16px; 
+    border-radius: 999px; 
+    font-weight: 700; 
+    font-size: 12px; 
+    color: var(--bg-1); 
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); 
+    margin-bottom: 16px;
+  }
+  
+  .testimonials {
+    margin-top: 48px;
+  }
+  
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+  }
+  
+  .testimonial {
+    background: var(--card-bg);
+    padding: 24px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+  }
+  
+  .testimonial:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,224,255,0.1);
+  }
+  
+  .testimonial .quote {
+    font-family: var(--body-font);
+    color: var(--text-light);
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  
+  .testimonial .author {
+    font-family: var(--marketing-font);
+    font-weight: 600;
+    color: var(--text-white);
+    font-size: 14px;
+  }
+  
+  .pricing {
+    background: linear-gradient(135deg, var(--card-bg), rgba(0,224,255,0.03));
+    border-radius: var(--radius-lg);
+    padding: 48px;
+    border: 1px solid var(--glass-border);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .pricing::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+  }
+  
+  .price {
+    font-family: var(--marketing-font);
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--text-white);
+    margin: 16px 0;
+  }
+  
+  .price-original {
+    color: var(--muted-2);
+    text-decoration: line-through;
+    font-size: 24px;
+    margin-left: 16px;
+  }
+  
+  .savings {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), #ffb86b);
+    color: var(--bg-1);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  
+  @media (max-width: 1024px) {
+    .hero { 
+      grid-template-columns: 1fr; 
+      gap: 48px; 
+      text-align: center;
+    }
+    .visual { order: -1; min-height: 400px; }
+    .floating { width: 400px; height: 350px; }
+    .headline { font-size: 52px; }
+  }
+  
+  @media (max-width: 768px) {
+    nav.primary { display: none; }
+    .headline { font-size: 42px; }
+    .lead { font-size: 18px; }
+    .floating { width: 320px; height: 280px; }
+    .card { padding: 24px; }
+    .section-title { font-size: 36px; }
+    .wrap { padding: 16px; }
+  }
+  
+  @media (max-width: 480px) {
+    .headline { font-size: 32px; }
+    .actions { flex-direction: column; }
+    .btn { width: 100%; justify-content: center; }
+    .timeline { grid-template-columns: 1fr; }
+    .compare { grid-template-columns: 1fr; }
+  }
+  
+  .sticky-buy {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(4,16,37,0.95);
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--elev);
+  }
+  
+  @media (max-width: 768px) {
+    .sticky-buy {
+      display: flex;
+    }
+  }
+  
+  .chart-animate {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+  }
+  
+  .chart-animate.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .bar-animate-1 {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 1.2s ease-out 0.3s;
+  }
+  
+  .bar-animate-2 {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 1.2s ease-out 0.6s;
+  }
+  
+  .bar-animate-1.animate-in {
+    transform: scaleY(1);
+  }
+  
+  .bar-animate-2.animate-in {
+    transform: scaleY(1);
+  }
+  
+  .line-animate {
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    transition: stroke-dashoffset 2s ease-out 0.5s;
+  }
+  
+  .line-animate.animate-in {
+    stroke-dashoffset: 0;
+  }
+  
+  .dot-animate {
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.4s ease-out;
+  }
+  
+  .dot-animate.animate-in:nth-child(1) { 
+    transition-delay: 1.2s; 
+    opacity: 1; 
+    transform: scale(1);
+  }
+  .dot-animate.animate-in:nth-child(2) { 
+    transition-delay: 1.4s; 
+    opacity: 1; 
+    transform: scale(1);
+  }
+  .dot-animate.animate-in:nth-child(3) { 
+    transition-delay: 1.6s; 
+    opacity: 1; 
+    transform: scale(1);
+  }
+  .dot-animate.animate-in:nth-child(4) { 
+    transition-delay: 1.8s; 
+    opacity: 1; 
+    transform: scale(1);
+  }
+  .dot-animate.animate-in:nth-child(5) { 
+    transition-delay: 2s; 
+    opacity: 1; 
+    transform: scale(1);
+  }
+  
+  .area-animate {
+    opacity: 0;
+    transition: opacity 1s ease-out 1.8s;
+  }
+  
+  .area-animate.animate-in {
+    opacity: 0.4;
+  }
+  .loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+  }
+  
+  .loading.hide {
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .loader {
+    width: 60px;
+    height: 60px;
+    border: 3px solid var(--glass-border);
+    border-top: 3px solid var(--accent-1);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+.faq-list { display: flex; flex-direction: column; }
+.faq-item { border-bottom: 1px solid var(--glass-border); padding: 12px 0; }
+.faq-question { 
+  width: 50%; 
+  background: none; 
+  border: none; 
+  cursor: pointer; 
+  display: inline-flex; 
+  align-items: center; 
+  font-weight: 600; 
+  font-size: 16px; 
+}
+.faq-text { flex-shrink: 0; }
+.faq-answer-preview { 
+  margin-left:16px;
+  overflow: hidden; 
+  white-space: nowrap; 
+  text-overflow: ellipsis; 
+  color: var(--text-light);
+  transition: opacity 0.3s ease;
+}
+.faq-toggle { 
+  display: flex; 
+  align-items: center; 
+  transition: transform 0.4s ease;
+}
+.faq-full-answer { 
+  display: none; 
+  margin-left: 16px; 
+  font-weight: 400; 
+  color: var(--text-light);
+}
+.faq-item.active .faq-answer-preview { display: none; }
+.faq-item.active .faq-full-answer { display: inline; }
+.faq-item.active .faq-toggle { transform: rotate(-90deg); }
+</style>
+<body>
+  <div class="loading" id="loading">
+    <div class="loader"></div>
+  </div>
+
+  <div class="wrap" id="page">
+    <header class="top" role="banner" aria-label="Top header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          {% if section.settings.chrono_product_image != blank %}
+            <img src="{{ section.settings.chrono_product_image | image_url: width: 200 }}" alt="CellStart Logo" style="height: 40px; width: auto;">
+          {% else %}
+            <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="20" r="10" fill="url(#logoGradient)"/>
+              <rect x="12" y="34" width="40" height="16" rx="8" fill="url(#logoGradient)" opacity="0.6"/>
+              <defs>
+                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#00e0ff"/>
+                  <stop offset="100%" style="stop-color:#5b8ff2"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          {% endif %}
+        </div>
+        <div>
+          <h1>CellStart</h1>
+          <p>ChronoNAD+ • Cellular Vitality</p>
+        </div>
+      </div>
+
+      <nav class="primary" role="navigation" aria-label="Primary navigation">
+        <a href="#benefits" data-target="benefits">Benefits</a>
+        <a href="#science" data-target="science">Science</a>
+        <a href="#timeline" data-target="timeline">Day Flow</a>
+        <a href="#compare" data-target="compare">Compare</a>
+        <a href="#purchase" class="cta">Order Now</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="kicker reveal">CLINICALLY BACKED • Cellular Wellness</div>
+        <h1 id="hero-title" class="headline reveal">
+          {{ section.settings.hero_headline }}
+        </h1>
+        <p class="lead reveal">
+          {{ section.settings.hero_description }}
+        </p>
+
+        <div class="actions reveal">
+          <button class="btn btn-primary pulse" id="primaryBuy">Shop Now</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('science').scrollIntoView({behavior:'smooth'})">
+            <span>Learn More</span>
+          </button>
+        </div>
+
+        <div class="meta reveal">
+          <span>30-day supply • Vegan certified • Third-party tested</span>
+          <span>Free shipping • 30-day money-back guarantee</span>
+        </div>
+
+        <div class="timeline reveal" style="margin-top: 32px; grid-template-columns: repeat(3, 1fr);">
+          <div class="step" style="padding: 20px;">
+            <h4>Morning</h4>
+            <p style="font-size: 14px; color: var(--muted-2);">Gentle energy awakening without crashes</p>
+          </div>
+          <div class="step" style="padding: 20px;">
+            <h4>Afternoon</h4>
+            <p style="font-size: 14px; color: var(--muted-2);">Sustained focus and mental clarity</p>
+          </div>
+          <div class="step" style="padding: 20px;">
+            <h4>Evening</h4>
+            <p style="font-size: 14px; color: var(--muted-2);">Cellular repair without overstimulation</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual">
+        <div class="orb o1" id="orb1"></div>
+        <div class="orb o2" id="orb2"></div>
+        <div class="orb o3" id="orb3"></div>
+
+        <div class="floating floaty reveal" id="floating">
+          {% if section.settings.chrono_product_image != blank %}
+            <img src="{{ section.settings.chrono_product_image | image_url: width: 350 }}" 
+                 alt="ChronoNAD+ Premium Supplement Bottle" 
+                 style="max-width: 100%; height: auto; max-height: 350px; object-fit: contain;">
+          {% else %}
+            <div class="bottle" role="img" aria-label="ChronoNAD+ supplement bottle" style="display: flex;">
+              <div class="cap">CHRONO NAD+</div>
+              <div class="label">
+                CELLULAR RESTORE
+                <div style="font-size: 14px; font-weight: 400; margin-top: 8px; color: var(--text-light);">
+                  Premium NAD+ Support
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+ <section id="benefits" class="reveal" style="margin-top: 120px;">
+      <div class="section-header">
+        <h2 class="section-title">The Science of Cellular Energy</h2>
+        <p class="section-subtitle">Understanding NAD+ and its powerful partner, Resveratrol</p>
+      </div>
+
+      <div class="card reveal" style="margin-bottom: 48px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+          <div>
+            <h3 style="font-family: var(--marketing-font); font-size: 32px; font-weight: 700; color: var(--text-white); margin-bottom: 16px;">
+              NAD+ Declines by Up to 65% Between Ages 30 and 70
+            </h3>
+            <p style="font-size: 18px; color: var(--text-light); margin-bottom: 24px;">
+              By middle age, our NAD+ levels can plummet to half of what they were in our youth.
+            </p>
+            <p style="font-size: 14px; color: var(--muted-2); font-style: italic;">
+              Source: Massudi et al., PLoS ONE, 2012; Janefield Health Report.
+            </p>
+          </div>
+
+          <div style="text-align: center;">
+            {% if section.settings.chrono_decline_chart != blank %}
+              <img src="{{ section.settings.chrono_decline_chart | image_url: width: 400 }}" 
+                   alt="NAD+ Decline Chart - The Science of Cellular Energy" 
+                   style="max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,224,255,0.1);" class="reveal chart-animate">
+            {% else %}
+              <div style="height: 300px; display: flex; align-items: center; justify-content: center; color: var(--muted-2);">
+                Placeholder for NAD+ Decline Chart
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" style="margin-bottom: 48px;">
+        <div style="text-align: center; margin-bottom: 32px;">
+          <h3 style="font-family: var(--marketing-font); font-size: 28px; font-weight: 700; color: var(--text-white);">
+            How They Work Together
+          </h3>
+        </div>
+        
+        <div style="text-align: center;">
+          <img src="Slide 8 Infographic 2.gif" 
+               alt="How NAD+ and Resveratrol Work Together - Animated Process Flow" 
+               style="max-width: 100%; height: auto; border-radius: 16px;"
+               class="reveal"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          
+          <div style="display: none; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap;">
+            <div style="text-align: center;">
+              <div style="width: 120px; height: 60px; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); border-radius: 30px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: var(--bg-1); font-weight: 700; font-size: 16px;">
+                Resveratrol
+              </div>
+            </div>
+            
+            <div style="color: var(--accent-1); font-size: 24px; font-weight: bold;">→</div>
+            
+            <div style="text-align: center;">
+              <div style="width: 180px; height: 60px; background: linear-gradient(135deg, var(--accent-2), var(--accent-3)); border-radius: 30px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: var(--text-white); font-weight: 700; font-size: 14px; text-align: center; line-height: 1.2;">
+                Activates "Longevity" Genes*
+              </div>
+            </div>
+            
+            <div style="color: var(--accent-1); font-size: 24px; font-weight: bold;">→</div>
+            
+            <div style="text-align: center;">
+              <div style="width: 180px; height: 60px; background: linear-gradient(135deg, var(--accent-2), var(--accent-1)); border-radius: 30px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: var(--bg-1); font-weight: 700; font-size: 14px; text-align: center; line-height: 1.2;">
+                Boosts NAD+'s Function*
+              </div>
+            </div>
+            
+            <div style="color: var(--accent-1); font-size: 24px; font-weight: bold;">→</div>
+            
+            <div style="text-align: center;">
+              <div style="width: 200px; height: 60px; background: linear-gradient(135deg, var(--bg-2), var(--accent-3)); border-radius: 30px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: var(--text-white); font-weight: 700; font-size: 14px; text-align: center; line-height: 1.2;">
+                Enhanced Cellular Health & Defense*
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+          <div style="text-align: center;">
+            <img src="Slide 7 Infographic 1.png" 
+                 alt="Increase in NAD+ in Key Tissues - Comparative Bar Chart" 
+                 style="max-width: 100%; height: auto; border-radius: 12px;"
+                 class="reveal chart-animate"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            
+            <div style="height: 300px; position: relative; display: none;">
+              <svg width="100%" height="100%" viewBox="0 0 300 250" class="chart-animate">
+                <defs>
+                  <linearGradient id="barGradient1" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:var(--accent-1);stop-opacity:0.8"/>
+                    <stop offset="100%" style="stop-color:var(--accent-1);stop-opacity:0.4"/>
+                  </linearGradient>
+                  <linearGradient id="barGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:var(--accent-2);stop-opacity:0.9"/>
+                    <stop offset="100%" style="stop-color:var(--accent-3);stop-opacity:0.6"/>
+                  </linearGradient>
+                </defs>
+                
+                <rect x="60" y="120" width="60" height="80" fill="url(#barGradient1)" rx="4" class="bar-animate-1"/>
+                <rect x="160" y="40" width="60" height="160" fill="url(#barGradient2)" rx="4" class="bar-animate-2"/>
+                
+                <text x="90" y="220" text-anchor="middle" fill="var(--text-light)" font-size="12" font-weight="600">
+                  NAD+ Alone
+                </text>
+                <text x="190" y="220" text-anchor="middle" fill="var(--text-light)" font-size="12" font-weight="600">
+                  NAD+ with Resveratrol
+                </text>
+                
+                <text x="90" y="115" text-anchor="middle" fill="var(--text-white)" font-size="14" font-weight="700" class="dot-animate">
+                  100%
+                </text>
+                <text x="190" y="30" text-anchor="middle" fill="var(--text-white)" font-size="14" font-weight="700" class="dot-animate">
+                  180%
+                </text>
+                
+                <line x1="30" y1="40" x2="30" y2="200" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                <text x="25" y="45" text-anchor="end" fill="var(--muted-2)" font-size="10">180%</text>
+                <text x="25" y="85" text-anchor="end" fill="var(--muted-2)" font-size="10">150%</text>
+                <text x="25" y="125" text-anchor="end" fill="var(--muted-2)" font-size="10">100%</text>
+                <text x="25" y="165" text-anchor="end" fill="var(--muted-2)" font-size="10">50%</text>
+                <text x="25" y="205" text-anchor="end" fill="var(--muted-2)" font-size="10">0%</text>
+                
+                <text x="150" y="20" text-anchor="middle" fill="var(--text-white)" font-size="16" font-weight="700">
+                  Increase in NAD+ in Key Tissues*
+                </text>
+              </svg>
+            </div>
+          </div>
+          
+          <div>
+            <h3 style="font-family: var(--marketing-font); font-size: 24px; font-weight: 700; color: var(--text-white); margin-bottom: 16px;">
+              The Resveratrol Advantage
+            </h3>
+            <p style="font-size: 16px; color: var(--text-light); margin-bottom: 20px; line-height: 1.6;">
+              When combined with resveratrol, NAD+ shows dramatically enhanced effectiveness in cellular energy production and longevity pathway activation.
+            </p>
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+              <div style="width: 12px; height: 12px; background: var(--accent-1); border-radius: 50%;"></div>
+              <span style="color: var(--text-light); font-size: 14px;">NAD+ alone provides baseline cellular support</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+              <div style="width: 12px; height: 12px; background: var(--accent-2); border-radius: 50%;"></div>
+              <span style="color: var(--text-light); font-size: 14px;">NAD+ with resveratrol delivers 80% greater tissue elevation</span>
+            </div>
+            <p style="font-size: 12px; color: var(--muted-2); font-style: italic;">
+              *Source: Jiang et al., Pharmacology Research & Perspectives, 2022
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">⚡</div>
+          <h3>Energy Production</h3>
+          <p>NAD+ is a key driver of cellular metabolism, helping your body turn food into usable energy for every cell.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔬</div>
+          <h3>DNA Repair</h3>
+          <p>It helps power your body's natural processes for damaged DNA and keep cells healthy.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon">🛡️</div>
+          <h3>Cellular Defense</h3>
+          <p>NAD+ supports important "longevity genes" that help your body fight off stress and maintain overall cellular wellness.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="science" class="reveal" style="margin-top: 120px;">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title" style="margin-bottom: 16px;">The Science Behind ChronoNAD+</h2>
+          <p class="section-subtitle">Precision-engineered formulation combining NAD+ precursors with synergistic cofactors for optimal cellular energy metabolism.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: start;">
+          <div>
+            <div class="timeline" style="margin-top: 0;">
+              <div class="step">
+                <h4>NAD+ Precursor Complex</h4>
+                <p>Advanced blend of nicotinamide riboside and nicotinamide mononucleotide for efficient NAD+ biosynthesis and cellular energy production.</p>
+              </div>
+
+              <div class="step">
+                <h4>Resveratrol Cofactors</h4>
+                <p>Synergistic polyphenols that enhance sirtuin activation and support the NAD+ pathway for improved cellular longevity.</p>
+              </div>
+
+              <div class="step">
+                <h4>Delivery Technology</h4>
+                <p>Timed-release system ensures optimal absorption and utilization throughout the day, maximizing bioavailability.</p>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px;">
+              <div class="comp" style="text-align: center;">
+                <div class="badge">BIOAVAILABLE</div>
+                <p style="margin-top: 12px; font-size: 14px;">Enhanced absorption technology</p>
+              </div>
+              <div class="comp" style="text-align: center;">
+                <div class="badge">SYNERGISTIC</div>
+                <p style="margin-top: 12px; font-size: 14px;">Cofactors work together</p>
+              </div>
+              <div class="comp" style="text-align: center;">
+                <div class="badge" style="background: linear-gradient(135deg, var(--gold), #ffb86b);">1.7x BOOST</div>
+                <p style="margin-top: 12px; font-size: 14px;">Relative cellular support</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 24px; background: rgba(0,224,255,0.05);">
+            <h4 style="margin-bottom: 16px; color: var(--text-white);">Cellular Performance Metrics</h4>
+            
+            <div style="margin-bottom: 20px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="font-size: 14px; color: var(--text-light);">Energy Production</span>
+                <span style="font-size: 14px; font-weight: 600; color: var(--text-white);">94%</span>
+              </div>
+              <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                <div style="width: 94%; height: 100%; background: linear-gradient(90deg, var(--accent-1), var(--accent-2));"></div>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="font-size: 14px; color: var(--text-light);">NAD+ Elevation</span>
+                <span style="font-size: 14px; font-weight: 600; color: var(--text-white);">87%</span>
+              </div>
+              <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                <div style="width: 87%; height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--accent-3));"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="font-size: 14px; color: var(--text-light);">Cellular Recovery</span>
+                <span style="font-size: 14px; font-weight: 600; color: var(--text-white);">91%</span>
+              </div>
+              <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                <div style="width: 91%; height: 100%; background: linear-gradient(90deg, var(--accent-1), var(--accent-3));"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="reveal" style="margin-top: 120px;">
+      <div class="section-header">
+        <h2 class="section-title">A Day with ChronoNAD+</h2>
+        <p class="section-subtitle">Experience optimized energy and cellular support perfectly timed to your natural circadian rhythms.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="step reveal">
+          <h4>🌅 Morning (6-10 AM)</h4>
+          <p>Gentle NAD+ precursor release supports natural energy awakening. No jitters, just sustained vitality as your metabolism activates for the day ahead.</p>
+        </div>
+
+        <div class="step reveal">
+          <h4>☀️ Afternoon (11 AM-4 PM)</h4>
+          <p>Peak cofactor activity enhances mental clarity and focus. Mitochondrial support keeps you sharp during your most productive hours.</p>
+        </div>
+
+        <div class="step reveal">
+          <h4>🌆 Evening (5-9 PM)</h4>
+          <p>Transition to repair mode with gentle cellular support. Low-stimulation formula complements your natural wind-down process.</p>
+        </div>
+
+        <div class="step reveal">
+          <h4>🌙 Night (10 PM+)</h4>
+          <p>Cellular repair pathways activate during rest. Recovery and regeneration processes work optimally while you sleep.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials reveal" style="margin-top: 120px;">
+      <div class="section-header">
+        <h2 class="section-title">Real People, Real Results</h2>
+        <p class="section-subtitle">Discover how ChronoNAD+ fits into diverse lifestyles and wellness journeys.</p>
+      </div>
+
+      <div class="testimonial-grid">
+        <div class="testimonial reveal">
+          <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--bg-1); font-weight: 700; font-size: 18px;">
+              P
+            </div>
+            <div>
+              <div style="font-weight: 600; color: var(--text-white);">Priya, 34</div>
+              <div style="font-size: 13px; color: var(--muted-2);">Biotechnology Researcher</div>
+            </div>
+          </div>
+          <div class="quote">"More consistent energy throughout my long lab days. The morning energy ramp-up feels natural, and I don't experience those afternoon crashes anymore."</div>
+        </div>
+
+        <div class="testimonial reveal">
+          <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--accent-2), var(--accent-3)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-white); font-weight: 700; font-size: 18px;">
+              A
+            </div>
+            <div>
+              <div style="font-weight: 600; color: var(--text-white);">Alan, 48</div>
+              <div style="font-size: 13px; color: var(--muted-2);">Fitness Enthusiast</div>
+            </div>
+          </div>
+          <div class="quote">"A nice daily ritual that fits perfectly into my morning routine. I've noticed subtle but consistent improvements in my workouts after three weeks."</div>
+        </div>
+
+        <div class="testimonial reveal">
+          <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--accent-1), var(--accent-3)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--bg-1); font-weight: 700; font-size: 18px;">
+              S
+            </div>
+            <div>
+              <div style="font-weight: 600; color: var(--text-white);">Sofia, 29</div>
+              <div style="font-size: 13px; color: var(--muted-2);">Wellness Coach</div>
+            </div>
+          </div>
+          <div class="quote">"I love the clean formulation and sustainable approach. The packaging feels premium, and I recommend it to clients looking for quality cellular support."</div>
+        </div>
+
+        <div class="testimonial reveal">
+          <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--accent-2), var(--accent-1)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--bg-1); font-weight: 700; font-size: 18px;">
+              R
+            </div>
+            <div>
+              <div style="font-weight: 600; color: var(--text-white);">Rohan, 37</div>
+              <div style="font-size: 13px; color: var(--muted-2);">Working Parent</div>
+            </div>
+          </div>
+          <div class="quote">"Great wakeful focus during busy workdays without any afternoon energy spikes or crashes. Helps me stay present for my family in the evenings."</div>
+        </div>
+
+        <div class="testimonial reveal">
+          <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--accent-3), var(--accent-2)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-white); font-weight: 700; font-size: 18px;">
+              M
+            </div>
+            <div>
+              <div style="font-weight: 600; color: var(--text-white);">Maya, 42</div>
+              <div style="font-size: 13px; color: var(--muted-2);">Healthcare Professional</div>
+            </div>
+          </div>
+          <div class="quote">"As someone who works long shifts, I appreciate the science-backed approach. The sustained energy support helps me maintain focus during critical moments."</div>
+        </div>
+
+        <div class="testimonial reveal">
+          <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--gold), #ffb86b); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--bg-1); font-weight: 700; font-size: 18px;">
+              J
+            </div>
+            <div>
+              <div style="font-weight: 600; color: var(--text-white);">James, 35</div>
+              <div style="font-size: 13px; color: var(--muted-2);">Marathon Runner</div>
+            </div>
+          </div>
+          <div class="quote">"I was skeptical at first, but the sustained energy without any crash convinced me. This is now an essential part of my training and recovery routine."</div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 48px;">
+        <p style="font-size: 18px; color: var(--text-light); margin-bottom: 24px;">
+          Join thousands who've made ChronoNAD+ part of their wellness routine
+        </p>
+        <button class="btn btn-primary" onclick="document.getElementById('purchase').scrollIntoView({behavior:'smooth'})">
+          Discover The Formula
+        </button>
+      </div>
+    </section>
+
+    <section id="compare" class="reveal" style="margin-top: 120px;">
+      <div class="section-header">
+        <h2 class="section-title">Why ChronoNAD+ Leads</h2>
+        <p class="section-subtitle">See how our advanced formulation compares to ordinary NAD+ supplements.</p>
+      </div>
+
+      <div class="compare">
+        <div class="comp featured reveal">
+          <div class="badge">RECOMMENDED</div>
+          <h4>ChronoNAD+</h4>
+          <ul>
+            <li>Advanced NAD+ precursor complex</li>
+            <li>Synergistic resveratrol cofactors</li>
+            <li>Circadian-aware delivery system</li>
+            <li>Vegan certified & sustainable</li>
+            <li>1.7x cellular support boost</li>
+            <li>Third-party tested for purity</li>
+            <li>30-day money-back guarantee</li>
+            <li>Free premium shipping</li>
+          </ul>
+        </div>
+
+        <div class="comp reveal">
+          <h4>Standard NAD+ Supplements</h4>
+          <ul style="color: var(--muted-2);">
+            <li style="opacity: 0.6;">Basic NAD+ precursors only</li>
+            <li style="opacity: 0.6;">No cofactor synergy</li>
+            <li style="opacity: 0.6;">Generic timing approach</li>
+            <li style="opacity: 0.6;">Mixed ingredient quality</li>
+            <li style="opacity: 0.6;">Standard NAD+ elevation</li>
+            <li style="opacity: 0.6;">Limited testing standards</li>
+            <li style="opacity: 0.6;">Basic return policies</li>
+            <li style="opacity: 0.6;">Additional shipping costs</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="purchase" class="reveal" style="margin-top: 120px;">
+      <div class="pricing">
+        <div class="section-header" style="margin-bottom: 32px;">
+          <h2 class="section-title">Transform Your Cellular Energy Today</h2>
+          <p class="section-subtitle">Join the cellular revolution with our limited edition ChronoNAD+ formula.</p>
+        </div>
+
+        <div style="display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap;">
+          <div>
+            <div style="font-size: 16px; color: var(--text-light); margin-bottom: 8px;">30-day premium supply</div>
+            <div class="price">₹1,699<span class="price-original">₹2,199</span></div>
+            <div class="savings">Save ₹500 • Limited Time</div>
+            <div style="font-size: 14px; color: var(--text-light); margin-top: 16px;">
+              ✓ Free express shipping over ₹2,500<br>
+              ✓ 30-day money-back guarantee<br>
+              ✓ Third-party tested for purity
+            </div>
+          </div>
+
+          <div style="text-align: center;">
+            <button class="btn btn-primary pulse" id="buyNow" style="font-size: 18px; padding: 20px 40px; margin-bottom: 16px;">
+              Order ChronoNAD+ Now — ₹1,699
+            </button>
+            <div style="font-size: 12px; color: var(--muted-2);">
+              Secure checkout • SSL encrypted • Money-back guarantee
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--glass-border); color: var(--muted-2); font-size: 13px; text-align: center;">
+          This is a design mockup for demonstration purposes. Replace with your actual payment processing system.
+        </div>
+      </div>
+    </section>
+<section id="faq" class="reveal" style="margin-top: 60px;">
+  <div class="section-header">
+    <h2 class="section-title">{{ section.settings.faq_headline }}</h2>
+    <p class="section-subtitle">{{ section.settings.faq_subtitle }}</p>
+  </div>
+
+  <div class="faq-list">
+    {% for block in section.blocks %}
+      <div class="faq-item" style="display: flex; align-items: center; ">
+        <button class="faq-question" style="background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;">
+          <span class="faq-text">{{ block.settings.question }}</span>
+        </button>
+        <span class="faq-toggle" style="display:flex;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+         <span class="faq-answer-preview" style="color: var(--text-light);">
+            {{ block.settings.answer | split: ' ' | slice: 0,4 | join: ' ' }}...
+          </span>
+        <span class="faq-full-answer" style="display:none;color: var(--text-light);">{{ block.settings.answer }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+    <footer style="margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--glass-border); text-align: center;">
+      <div style="margin-bottom: 24px;">
+        <h3 style="font-family: var(--header-font); color: var(--text-white); margin-bottom: 8px;">CellStart</h3>
+        <p style="color: var(--muted-2); font-size: 14px;">Advancing cellular wellness through precision science</p>
+      </div>
+      
+      <div style="color: var(--muted-2); font-size: 13px; line-height: 1.6;">
+        © 2024 CellStart • ChronoNAD+ Premium Formula<br>
+         </div>
+    </footer>
+  </div>
+
+  <div class="sticky-buy" id="stickyBuy">
+    <button class="btn btn-primary" id="stickyBtn" style="flex: 1; max-width: 400px;">
+      Order ChronoNAD+ — ₹1,699
+    </button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(() => {
+        document.getElementById('loading').classList.add('hide');
+      }, 1500);
+
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+          }
+        });
+      });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      const chartElements = document.querySelectorAll('.chart-animate');
+      const chartObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-in');
+            entry.target.querySelectorAll('.bar-animate-1, .bar-animate-2, .line-animate, .dot-animate, .area-animate').forEach(child => {
+              child.classList.add('animate-in');
+            });
+          }
+        });
+      });
+
+      chartElements.forEach(el => chartObserver.observe(el));
+
+      const buyButtons = ['primaryBuy', 'buyNow', 'stickyBtn'];
+      buyButtons.forEach(id => {
+        document.getElementById(id)?.addEventListener('click', function() {
+          alert('This is a design mockup. Please replace with your actual payment processing system.');
+        });
+      });
+
+      const navLinks = document.querySelectorAll('nav.primary a:not(.cta)');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href').substring(1);
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    });
+  document.querySelectorAll('.faq-item').forEach(item => {
+  const btn = item.querySelector('.faq-question');
+  const answer = item.querySelector('.faq-full-answer');
+  const toggle = item.querySelector('.faq-toggle');
+
+  btn.addEventListener('click', () => {
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('active');
+      i.querySelector('.faq-full-answer').style.display = 'none';
+      i.querySelector('.faq-toggle').style.transform = 'rotate(0deg)';
+    });
+
+    if(!isActive){
+      item.classList.add('active');
+      answer.style.display = 'inline';
+      toggle.style.transform = 'rotate(-90deg)';
+    }
+  });
+});
+  </script>
+
+{% schema %}
+{
+  "name": "ChronoNAD+ Landing Page",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "chrono_product_image",
+      "label": "Product Image",
+      "info": "Upload your ChronoNAD+ product image"
+    },
+    {
+      "type": "image_picker",
+      "id": "chrono_decline_chart",
+      "label": "NAD+ Decline Chart",
+      "info": "Upload the NAD+ decline infographic"
+    },
+    {
+      "type": "collection",
+      "id": "chrono_collection",
+      "label": "ChronoNAD+ Collection",
+      "info": "Select the collection containing ChronoNAD+ products"
+    },
+    {
+      "type": "text",
+      "id": "hero_headline",
+      "label": "Hero Headline",
+      "default": "Why Is NAD+ Your Cellular Fuel?"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_description",
+      "label": "Hero Description",
+      "default": "ChronoNAD+ is a dietary supplement designed to restore NAD+ levels that decline as we age. Our formula helps you feel more vibrant and energized by supporting your body's natural cellular energy production."
+    },
+     {
+      "type": "text",
+      "id": "faq_headline",
+      "label": "FAQ Headline",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "faq_subtitle",
+      "label": "FAQ Subtitle",
+      "default": "Here are answers to our most common questions about ChronoNAD+."
+    }
+  ],
+   "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    { "name": "FAQ Section" }
+  ]
+}
+{% endschema %}
